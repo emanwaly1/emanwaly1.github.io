@@ -186,6 +186,38 @@ button.cta{font:700 1.0625rem/1.6 var(--sans);border:0;cursor:pointer}
 #reelDlg .row{display:flex;gap:10px;align-items:center}
 #reelDlg a.yt{font:700 .95rem var(--sans);color:#fff;text-decoration:none;background:#ffffff22;border-radius:999px;padding:8px 22px}
 html.reel-open .cell{animation-play-state:paused}
+.fwide{display:grid;grid-template-columns:1.05fr 1.4fr;gap:0;margin:0 0 22px;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.fwide:hover{transform:translateY(-4px);box-shadow:0 12px 28px #22313a1f}
+.fwide .fw-body{padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.fwide .fw-new{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  background:var(--teal);color:#fff;border-radius:999px;padding:4px 11px}
+.fwide h3{font-family:var(--display);font-size:1.45rem;line-height:1.2;margin:0}
+.fwide p{color:var(--dim);line-height:1.5;margin:0;font-size:.97rem}
+.fwide .fw-tags{display:flex;flex-wrap:wrap;gap:6px}
+.fwide .fw-tags span{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--dim)}
+.fwide .fw-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.fwide .fw-links a,.fwide .fw-go{font-size:.85rem;font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none}
+.fwide .fw-go{background:var(--teal);color:#fff}
+.fwide .fw-links a.alt{border:1px solid var(--line);color:inherit}
+.fwide .fw-links a.alt:hover{border-color:var(--teal);color:var(--teal)}
+.fwide:hover .fw-go{filter:brightness(1.08)}
+
+/* المعاينة الحية */
+.fwide .fw-media{position:relative;min-height:300px;background:linear-gradient(135deg,var(--mint),#eef6f2)}
+.fwide .fw-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.fwide .fw-media iframe.ready{opacity:1}
+.fwide .fw-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:rgba(34,49,58,.82);color:#fff;font-size:.78rem;font-weight:600;border-radius:999px;padding:6px 14px;opacity:0;transition:opacity .2s}
+.fwide:hover .fw-hint{opacity:1}
+
+@media(max-width:760px){
+  .fwide{grid-template-columns:1fr}
+  .fwide .fw-media{order:-1;min-height:200px}
+  .fwide .fw-media iframe{display:none}      /* على الموبايل مفيش تحميل 3D في الخلفية */
+}
+@media(prefers-reduced-motion:reduce){.fwide{transition:none}.fwide:hover{transform:none}}
 </style>
 
 </head>
@@ -245,10 +277,29 @@ html.reel-open .cell{animation-play-state:paused}
     <div class="head">
       <div>
         <h2>Start here</h2>
-        <p class="lead">Four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer.</p>
+        <p class="lead">My flagship interactive pig lab, plus four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer.</p>
       </div>
       <button type="button" class="reelbtn" data-reel hidden>&#9654; Watch the showreel</button>
     </div>
+    <div class="fwide" id="pigFeature" role="link" tabindex="0"
+     data-href="https://emanwaly1.github.io/organ-interactive/#pig">
+  <div class="fw-body">
+    <span class="fw-new">Flagship &middot; Interactive 3D</span>
+    <h3>Pig Lab: anatomy, welfare and lameness, in real time</h3>
+    <p>A full interactive pig you can walk around. Change the weather, watch how it affects the animal, and follow lameness from a healthy gait to a pathological one.</p>
+    <div class="fw-tags"><span>Three.js</span><span>Unity WebGL</span><span>Blender</span><span>3 interactive scenes</span></div>
+    <div class="fw-links">
+      <a class="fw-go" href="https://emanwaly1.github.io/organ-interactive/#pig" target="_blank" rel="noopener">Launch the pig &rarr;</a>
+      <a class="alt" href="https://emanwaly1.github.io/organ-interactive/#unity" target="_blank" rel="noopener">Unity version</a>
+      <a class="alt" href="https://emanwaly1.github.io/organ-interactive/#trachea" target="_blank" rel="noopener">Dog trachea</a>
+    </div>
+  </div>
+  <div class="fw-media">
+    
+    <iframe data-src="https://emanwaly1.github.io/organ-interactive/pig.html" title="Live preview of the pig" tabindex="-1" aria-hidden="true"></iframe>
+    <span class="fw-hint">Click to explore</span>
+  </div>
+</div>
     <div class="fgrid">
       <button type="button" class="fcard" data-feature="Brain">
         <span class="fthumb"><img src="https://i.ytimg.com/vi/-zq9SIFxkQs/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">3D &middot; Interactive</span></span>
@@ -736,6 +787,33 @@ html.reel-open .cell{animation-play-state:paused}
   }
   function afterLoad(){ if('requestIdleCallback' in window) requestIdleCallback(lazyVideos,{timeout:3000}); else setTimeout(lazyVideos,1500); }
   if(document.readyState==='complete') afterLoad(); else window.addEventListener('load',afterLoad);
+})();
+</script>
+<script>
+(function(){
+  var card=document.getElementById('pigFeature'); if(!card) return;
+
+  // الضغط على أي مكان في الكارت يفتح المشروع (إلا الأزرار الصغيرة فبتفتح لوحدها)
+  function go(e){
+    if(e.target.closest('a')) return;
+    window.open(card.dataset.href,'_blank','noopener');
+  }
+  card.addEventListener('click',go);
+  card.addEventListener('keydown',function(e){ if(e.key==='Enter') go(e); });
+
+  // تحميل المعاينة الحية بس لما الكارت يبان، وبس على الشاشات الكبيرة ومن غير توفير بيانات
+  var f=card.querySelector('iframe');
+  var conn=navigator.connection||{};
+  var ok=window.matchMedia('(min-width:761px)').matches && !conn.saveData;
+  if(ok && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(en,ob){
+      if(en[0].isIntersecting){
+        f.src=f.dataset.src;
+        f.addEventListener('load',function(){ f.classList.add('ready'); });
+        ob.disconnect();
+      }
+    },{rootMargin:'200px'}).observe(card);
+  }
 })();
 </script>
 </body>
