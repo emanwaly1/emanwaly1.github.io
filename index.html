@@ -186,7 +186,7 @@ button.cta{font:700 1.0625rem/1.6 var(--sans);border:0;cursor:pointer}
 #reelDlg .row{display:flex;gap:10px;align-items:center}
 #reelDlg a.yt{font:700 .95rem var(--sans);color:#fff;text-decoration:none;background:#ffffff22;border-radius:999px;padding:8px 22px}
 html.reel-open .cell{animation-play-state:paused}
-.fwide{display:grid;grid-template-columns:1.05fr 1.4fr;gap:0;margin:0 0 22px;overflow:hidden;
+.fwide{display:grid;grid-template-columns:1.05fr 1.4fr;gap:0;margin:22px 0 0;overflow:hidden;
   background:var(--card);border:1px solid var(--line);border-radius:20px;
   color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .fwide:hover{transform:translateY(-4px);box-shadow:0 12px 28px #22313a1f}
@@ -277,9 +277,27 @@ html.reel-open .cell{animation-play-state:paused}
     <div class="head">
       <div>
         <h2>Start here</h2>
-        <p class="lead">My flagship interactive pig anatomy and pathology viewer, plus four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer.</p>
+        <p class="lead">Four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer, plus my flagship interactive pig anatomy and pathology viewer.</p>
       </div>
       <button type="button" class="reelbtn" data-reel hidden>&#9654; Watch the showreel</button>
+    </div>
+    <div class="fgrid">
+      <button type="button" class="fcard" data-feature="Brain">
+        <span class="fthumb"><img src="https://i.ytimg.com/vi/-zq9SIFxkQs/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">3D &middot; Interactive</span></span>
+        <span class="fbody"><h3>The brain, piece by piece</h3><p>Toggle the arteries, nerves, dural venous sinuses and midbrain on a model sculpted from a real MRI.</p><span class="fgo">Open project &rarr;</span></span>
+      </button>
+      <button type="button" class="fcard" data-feature="Heart: septal defect">
+        <span class="fthumb"><img src="https://i.ytimg.com/vi/J2oUULkB9pg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">Interactive lesson</span></span>
+        <span class="fbody"><h3>Ventricular septal defect</h3><p>A three-step lesson: find the defect, tell oxygenated from deoxygenated blood, then predict the shunt.</p><span class="fgo">Open project &rarr;</span></span>
+      </button>
+      <button type="button" class="fcard" data-feature="Mechanism">
+        <span class="fthumb"><video data-lazy-src="videos/sickle-blood.mp4#t=0.8" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="fkind">2D animation</span></span>
+        <span class="fbody"><h3>Sickle cell, frame by frame</h3><p>A hand-drawn animation from inheritance to vaso-occlusion, explaining why the cells jam.</p><span class="fgo">Open project &rarr;</span></span>
+      </button>
+      <button type="button" class="fcard" data-feature="Operation training">
+        <span class="fthumb"><img src="threejs-viewer/images/surgery/cherry-eye.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">Veterinary &middot; Interactive</span></span>
+        <span class="fbody"><h3>Cherry eye surgery trainer</h3><p>Practice the Morgan pocket technique: choose the suture, evert the third eyelid, bury the gland.</p><span class="fgo">Open project &rarr;</span></span>
+      </button>
     </div>
     <div class="fwide" id="pigFeature" role="link" tabindex="0"
      data-href="https://emanwaly1.github.io/organ-interactive/#pig">
@@ -300,24 +318,6 @@ html.reel-open .cell{animation-play-state:paused}
     <span class="fw-hint">Click to explore</span>
   </div>
 </div>
-    <div class="fgrid">
-      <button type="button" class="fcard" data-feature="Brain">
-        <span class="fthumb"><img src="https://i.ytimg.com/vi/-zq9SIFxkQs/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">3D &middot; Interactive</span></span>
-        <span class="fbody"><h3>The brain, piece by piece</h3><p>Toggle the arteries, nerves, dural venous sinuses and midbrain on a model sculpted from a real MRI.</p><span class="fgo">Open project &rarr;</span></span>
-      </button>
-      <button type="button" class="fcard" data-feature="Heart: septal defect">
-        <span class="fthumb"><img src="https://i.ytimg.com/vi/J2oUULkB9pg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">Interactive lesson</span></span>
-        <span class="fbody"><h3>Ventricular septal defect</h3><p>A three-step lesson: find the defect, tell oxygenated from deoxygenated blood, then predict the shunt.</p><span class="fgo">Open project &rarr;</span></span>
-      </button>
-      <button type="button" class="fcard" data-feature="Mechanism">
-        <span class="fthumb"><video data-lazy-src="videos/sickle-blood.mp4#t=0.8" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="fkind">2D animation</span></span>
-        <span class="fbody"><h3>Sickle cell, frame by frame</h3><p>A hand-drawn animation from inheritance to vaso-occlusion, explaining why the cells jam.</p><span class="fgo">Open project &rarr;</span></span>
-      </button>
-      <button type="button" class="fcard" data-feature="Operation training">
-        <span class="fthumb"><img src="threejs-viewer/images/surgery/cherry-eye.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="fkind">Veterinary &middot; Interactive</span></span>
-        <span class="fbody"><h3>Cherry eye surgery trainer</h3><p>Practice the Morgan pocket technique: choose the suture, evert the third eyelid, bury the gland.</p><span class="fgo">Open project &rarr;</span></span>
-      </button>
-    </div>
   </div>
 </section>
 
