@@ -37,7 +37,7 @@ header.bar nav a.cvlink:hover{background:#a8354c;color:#fff}
 @media(max-width:560px){header.bar{flex-wrap:wrap;gap:8px 12px}header.bar nav{flex-wrap:wrap;gap:6px 12px;font-size:.92rem}header.bar nav a.cvlink{padding:5px 12px}}
 
 /* hero: drifting cells */
-.hero{position:relative;overflow:hidden;padding:36px 0 104px}
+.hero{position:relative;overflow:hidden;padding:36px 0 84px}
 .cell{position:absolute;opacity:.92;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 .c1{width:230px;height:138px;color:#5fb3a8;top:-10px;right:5%;rotate:-10deg}
 .c2{width:120px;height:120px;color:#f09aa9;top:170px;right:30%;rotate:12deg;animation-delay:-4s}
@@ -187,30 +187,31 @@ button.cta{font:700 1.0625rem/1.6 var(--sans);border:0;cursor:pointer}
 #reelDlg a.yt{font:700 .95rem var(--sans);color:#fff;text-decoration:none;background:#ffffff22;border-radius:999px;padding:8px 22px}
 html.reel-open .cell{animation-play-state:paused}
 /* flagship: Truffle welcomes visitors and introduces the animals */
-.zoo{position:relative;z-index:1;padding:0 0 84px;scroll-margin-top:96px}
-.zbox{background:#1d5c3a;color:#fff;border-radius:28px;padding:0 clamp(18px,3.6vw,40px) clamp(20px,3.4vw,36px)}
-.zhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
-.zsay{padding:clamp(34px,5vw,64px) 0 clamp(30px,4vw,52px);align-self:center}
-.zhead h2{font-size:clamp(2.9rem,8vw,5.6rem);line-height:.98;letter-spacing:-.03em;margin-bottom:18px}
-.zhead p{color:#e2f1e6;max-width:44ch;font-size:clamp(1.12rem,1.7vw,1.3rem);line-height:1.5}
-.zhead p+p{margin-top:12px;font-size:1.02rem;color:#c5e0cd}
-.zhead .cta{background:#fff;color:#174a2f;margin-top:26px;font-size:1.2rem;padding:16px 32px}
+.zoo{position:relative;z-index:1;padding:0 0 60px;scroll-margin-top:72px}
+.zbox{background:#1d5c3a;color:#fff;border-radius:24px;padding:0 clamp(16px,2.6vw,28px) clamp(16px,2.2vw,24px)}
+.zhead{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end;padding-right:clamp(0px,4vw,48px)}
+.zsay{padding:28px 0 26px;align-self:center}
+.zhead h2{font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1;letter-spacing:-.025em;margin-bottom:10px}
+.zhead p{color:#e2f1e6;max-width:54ch;font-size:1.06rem;line-height:1.5}
+.zhead p+p{margin-top:6px;font-size:.98rem;color:#c5e0cd}
+.zhead .cta{background:#fff;color:#174a2f;margin-top:16px;font-size:1.02rem;padding:11px 24px}
 .zhead .cta:hover{background:#ffe3da;color:#174a2f}
 .zoo a:focus-visible{outline-color:#ffd9cc}
-.zpig{position:relative;display:block;margin-top:-76px}
-.zpig img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;transform-origin:50% 100%;animation:hello 3.4s ease-in-out infinite}
+.zpig{display:block;margin-top:-52px}
+.zpig img{display:block;width:100%;max-width:230px;height:auto;margin:0 auto;transform-origin:50% 100%;animation:hello 3.4s ease-in-out infinite}
 @keyframes hello{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg)}}
-.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.zt{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:#174a2f;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
-.zt:hover{transform:translateY(-4px);background:#123c26}
-.zt img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;background:#2b7550}
-.zt span{display:block;padding:15px 20px 18px}
-.zt b{display:block;font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.15}
-.zt small{display:block;color:#cfe6d6;font-size:1rem;line-height:1.45;margin-top:4px}
-.zt i{display:inline-block;margin-top:8px;font-style:normal;font-weight:700;color:#ffd0c0}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zt{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;overflow:hidden;border-radius:16px;background:#174a2f;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
+.zt:hover{transform:translateY(-3px);background:#123c26}
+.zt img{display:block;width:100%;height:100%;min-height:124px;object-fit:cover;object-position:50% 40%;background:#2b7550}
+.zt span{display:block;padding:10px 16px}
+.zt b{display:block;font-family:var(--display);font-weight:700;font-size:1.16rem;line-height:1.2}
+.zt small{display:block;color:#cfe6d6;font-size:.94rem;line-height:1.4;margin-top:2px}
+.zt i{display:inline-block;margin-top:4px;font-style:normal;font-weight:700;font-size:.94rem;color:#ffd0c0}
 .zt:hover i{text-decoration:underline}
-.zmore{margin-top:20px;color:#cfe6d6}.zmore a{color:#fff;font-weight:700}
-@media(max-width:760px){.zoo{padding-bottom:64px}.zoo .wrap{padding:0 12px}.zhead{grid-template-columns:minmax(0,1fr);gap:0}.zpig{order:-1;margin-top:-34px}.zpig img{max-width:250px}.zsay{padding:14px 0 26px;text-align:center}.zhead p{margin-inline:auto}.zhead .cta{display:block}.zgrid{grid-template-columns:minmax(0,1fr)}.zt img{aspect-ratio:3/2}}
+.zmore{margin-top:14px;color:#cfe6d6;font-size:.95rem}.zmore a{color:#fff;font-weight:700}
+@media(max-width:860px){.zgrid{grid-template-columns:minmax(0,1fr)}.zhead{grid-template-columns:minmax(0,1fr) 180px;gap:18px;padding-right:0}}
+@media(max-width:560px){.zoo{padding-bottom:48px}.zoo .wrap{padding:0 12px}.zhead{grid-template-columns:minmax(0,1fr);gap:0}.zpig{order:-1;margin-top:-34px}.zpig img{max-width:150px}.zsay{padding:10px 0 20px;text-align:center}.zhead p{margin-inline:auto}.zt{grid-template-columns:112px minmax(0,1fr)}.zt span{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.zpig img{animation:none}.zt{transition:none}.zt:hover{transform:none}}
 </style>
 
@@ -279,7 +280,7 @@ html.reel-open .cell{animation-play-state:paused}
         <a class="zpig" href="https://emanwaly1.github.io/organ-interactive/" target="_blank" rel="noopener" tabindex="-1"><img src="animals/truffle.webp" width="780" height="1163" alt="Truffle, a pink 3D cartoon pig with big black glasses and a daisy bandana, waving"></a>
       </div>
       <div class="zgrid">
-        <a class="zt" href="https://emanwaly1.github.io/organ-interactive/#pig" target="_blank" rel="noopener"><img src="animals/pig.jpg" width="1240" height="831" alt="Transparent 3D pig in a farmyard, with its skeleton, lungs and intestines visible"><span><b>Under the skin</b><small>Truffle peels the pig layer by layer, then shows seven conditions beside a healthy body.</small><i>Look inside &rarr;</i></span></a>
+        <a class="zt" href="https://emanwaly1.github.io/organ-interactive/#pig" target="_blank" rel="noopener"><img src="animals/pig.jpg" width="1240" height="831" alt="Transparent 3D pig in a farmyard, with its skeleton, lungs and intestines visible"><span><b>Under the skin</b><small>Peel the pig layer by layer, then see seven conditions.</small><i>Look inside &rarr;</i></span></a>
         <a class="zt" href="https://emanwaly1.github.io/organ-interactive/#hen" target="_blank" rel="noopener"><img src="animals/hen.jpg" width="820" height="551" alt="3D Rhode Island Red hen on her roost at sunset"><span><b>His neighbor, the hen</b><small>Drag the sun and care for her from dawn to night.</small><i>Spend a day with her &rarr;</i></span></a>
       </div>
       <p class="zmore">Also built in Unity: <a href="https://emanwaly1.github.io/organ-interactive/#unity" target="_blank" rel="noopener">Pig Lab, the WebGL version</a></p>
