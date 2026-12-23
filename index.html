@@ -37,7 +37,7 @@ header.bar nav a.cvlink:hover{background:#a8354c;color:#fff}
 @media(max-width:560px){header.bar{flex-wrap:wrap;gap:8px 12px}header.bar nav{flex-wrap:wrap;gap:6px 12px;font-size:.92rem}header.bar nav a.cvlink{padding:5px 12px}}
 
 /* hero: drifting cells */
-.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero{position:relative;overflow:hidden;padding:36px 0 104px}
 .cell{position:absolute;opacity:.92;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 .c1{width:230px;height:138px;color:#5fb3a8;top:-10px;right:5%;rotate:-10deg}
 .c2{width:120px;height:120px;color:#f09aa9;top:170px;right:30%;rotate:12deg;animation-delay:-4s}
@@ -186,38 +186,32 @@ button.cta{font:700 1.0625rem/1.6 var(--sans);border:0;cursor:pointer}
 #reelDlg .row{display:flex;gap:10px;align-items:center}
 #reelDlg a.yt{font:700 .95rem var(--sans);color:#fff;text-decoration:none;background:#ffffff22;border-radius:999px;padding:8px 22px}
 html.reel-open .cell{animation-play-state:paused}
-.fwide{display:grid;grid-template-columns:1.05fr 1.4fr;gap:0;margin:22px 0 0;overflow:hidden;
-  background:var(--card);border:1px solid var(--line);border-radius:20px;
-  color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.fwide:hover{transform:translateY(-4px);box-shadow:0 12px 28px #22313a1f}
-.fwide .fw-body{padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;justify-content:center}
-.fwide .fw-new{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  background:var(--ink);color:#fff;border-radius:999px;padding:4px 11px}
-.fwide h3{font-family:var(--display);font-size:1.45rem;line-height:1.2;margin:0}
-.fwide p{color:var(--dim);line-height:1.5;margin:0;font-size:.97rem}
-.fwide .fw-tags{display:flex;flex-wrap:wrap;gap:6px}
-.fwide .fw-tags span{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--dim)}
-.fwide .fw-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.fwide .fw-links a,.fwide .fw-go{font-size:.85rem;font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none}
-.fwide .fw-go{background:var(--coral);color:#fff}
-.fwide .fw-links a.alt{border:1px solid var(--line);color:inherit}
-.fwide .fw-links a.alt:hover{border-color:var(--coral);color:var(--coral)}
-.fwide:hover .fw-go{background:#a8354c}
-
-/* المعاينة الحية */
-.fwide .fw-media{position:relative;min-height:300px;background:linear-gradient(135deg,var(--peach),var(--lilac))}
-.fwide .fw-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}
-.fwide .fw-media iframe.ready{opacity:1}
-.fwide .fw-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;pointer-events:none;
-  background:rgba(34,49,58,.82);color:#fff;font-size:.78rem;font-weight:600;border-radius:999px;padding:6px 14px;opacity:0;transition:opacity .2s}
-.fwide:hover .fw-hint{opacity:1}
-
-@media(max-width:760px){
-  .fwide{grid-template-columns:1fr}
-  .fwide .fw-media{order:-1;min-height:200px}
-  .fwide .fw-media iframe{display:none}      /* على الموبايل مفيش تحميل 3D في الخلفية */
-}
-@media(prefers-reduced-motion:reduce){.fwide{transition:none}.fwide:hover{transform:none}}
+/* flagship: Truffle welcomes visitors and introduces the animals */
+.zoo{position:relative;z-index:1;padding:0 0 84px;scroll-margin-top:96px}
+.zbox{background:#1d5c3a;color:#fff;border-radius:28px;padding:0 clamp(18px,3.6vw,40px) clamp(20px,3.4vw,36px)}
+.zhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
+.zsay{padding:clamp(34px,5vw,64px) 0 clamp(30px,4vw,52px);align-self:center}
+.zhead h2{font-size:clamp(2.9rem,8vw,5.6rem);line-height:.98;letter-spacing:-.03em;margin-bottom:18px}
+.zhead p{color:#e2f1e6;max-width:44ch;font-size:clamp(1.12rem,1.7vw,1.3rem);line-height:1.5}
+.zhead p+p{margin-top:12px;font-size:1.02rem;color:#c5e0cd}
+.zhead .cta{background:#fff;color:#174a2f;margin-top:26px;font-size:1.2rem;padding:16px 32px}
+.zhead .cta:hover{background:#ffe3da;color:#174a2f}
+.zoo a:focus-visible{outline-color:#ffd9cc}
+.zpig{position:relative;display:block;margin-top:-76px}
+.zpig img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;transform-origin:50% 100%;animation:hello 3.4s ease-in-out infinite}
+@keyframes hello{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg)}}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.zt{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:#174a2f;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
+.zt:hover{transform:translateY(-4px);background:#123c26}
+.zt img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;background:#2b7550}
+.zt span{display:block;padding:15px 20px 18px}
+.zt b{display:block;font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.15}
+.zt small{display:block;color:#cfe6d6;font-size:1rem;line-height:1.45;margin-top:4px}
+.zt i{display:inline-block;margin-top:8px;font-style:normal;font-weight:700;color:#ffd0c0}
+.zt:hover i{text-decoration:underline}
+.zmore{margin-top:20px;color:#cfe6d6}.zmore a{color:#fff;font-weight:700}
+@media(max-width:760px){.zoo{padding-bottom:64px}.zoo .wrap{padding:0 12px}.zhead{grid-template-columns:minmax(0,1fr);gap:0}.zpig{order:-1;margin-top:-34px}.zpig img{max-width:250px}.zsay{padding:14px 0 26px;text-align:center}.zhead p{margin-inline:auto}.zhead .cta{display:block}.zgrid{grid-template-columns:minmax(0,1fr)}.zt img{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){.zpig img{animation:none}.zt{transition:none}.zt:hover{transform:none}}
 </style>
 
 </head>
@@ -226,7 +220,7 @@ html.reel-open .cell{animation-play-state:paused}
 
 <header class="bar">
   <strong>Dr. Eman Waly</strong>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#code">Code</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cvlink" href="Eman_Waly_Medical_Visualizer_CV.pdf" download>Download CV</a></nav>
+  <nav aria-label="Main"><a href="#truffle">Truffle</a><a href="#work">Work</a><a href="#code">Code</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cvlink" href="Eman_Waly_Medical_Visualizer_CV.pdf" download>Download CV</a></nav>
 </header>
 
 <main>
@@ -268,16 +262,37 @@ html.reel-open .cell{animation-play-state:paused}
     <h1>Anatomy you can see, animate, interact with </h1>
     <p>I’m a veterinary doctor and 2D &amp; 3D medical visualizer. I translate anatomy, disease and surgical procedures into clear illustrations, animations and interactive learning experiences.</p>
     <div class="badges"><span>Veterinary doctor</span><span>2D &amp; 3D medical visualizer</span><span>Medical illustrator</span><span>Animator</span><span>Interactive learning · Three.js</span><span>ITI software diplomas</span><span>Open to paid opportunities</span></div>
-    <div class="ctas"><a class="cta" href="#work">See the work</a><button type="button" class="cta ghost" data-reel hidden>&#9654; Watch the reel</button></div>
+    <div class="ctas"><a class="cta" href="#truffle">Meet Truffle</a><a class="cta ghost" href="#work">See all work</a><button type="button" class="cta ghost" data-reel hidden>&#9654; Watch the reel</button></div>
   </div>
 </div>
 
-<section id="featured" class="feat" aria-label="Start here">
+<section id="truffle" class="zoo" aria-labelledby="truffleTitle">
+  <div class="wrap">
+    <div class="zbox">
+      <div class="zhead">
+        <div class="zsay">
+          <h2 id="truffleTitle">Meet Truffle</h2>
+          <p>He is a small pig with very big glasses, and he loves visitors. Pick a question and he answers out loud: what happens when he eats, how he cools down, what can hurt him.</p>
+          <p>Behind the jokes is real veterinary anatomy, in 3D, running in your browser.</p>
+          <a class="cta" href="https://emanwaly1.github.io/organ-interactive/" target="_blank" rel="noopener">Say hi to Truffle &rarr;</a>
+        </div>
+        <a class="zpig" href="https://emanwaly1.github.io/organ-interactive/" target="_blank" rel="noopener" tabindex="-1"><img src="animals/truffle.webp" width="780" height="1163" alt="Truffle, a pink 3D cartoon pig with big black glasses and a daisy bandana, waving"></a>
+      </div>
+      <div class="zgrid">
+        <a class="zt" href="https://emanwaly1.github.io/organ-interactive/#pig" target="_blank" rel="noopener"><img src="animals/pig.jpg" width="1240" height="831" alt="Transparent 3D pig in a farmyard, with its skeleton, lungs and intestines visible"><span><b>Under the skin</b><small>Truffle peels the pig layer by layer, then shows seven conditions beside a healthy body.</small><i>Look inside &rarr;</i></span></a>
+        <a class="zt" href="https://emanwaly1.github.io/organ-interactive/#hen" target="_blank" rel="noopener"><img src="animals/hen.jpg" width="820" height="551" alt="3D Rhode Island Red hen on her roost at sunset"><span><b>His neighbor, the hen</b><small>Drag the sun and care for her from dawn to night.</small><i>Spend a day with her &rarr;</i></span></a>
+      </div>
+      <p class="zmore">Also built in Unity: <a href="https://emanwaly1.github.io/organ-interactive/#unity" target="_blank" rel="noopener">Pig Lab, the WebGL version</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="featured" class="feat" aria-label="More featured work">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Start here</h2>
-        <p class="lead">Four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer, plus my flagship interactive pig anatomy and pathology viewer.</p>
+        <h2>More featured work</h2>
+        <p class="lead">Four projects that show the range: 3D anatomy, an interactive lesson, 2D animation and a surgical trainer.</p>
       </div>
       <button type="button" class="reelbtn" data-reel hidden>&#9654; Watch the showreel</button>
     </div>
@@ -299,25 +314,6 @@ html.reel-open .cell{animation-play-state:paused}
         <span class="fbody"><h3>Cherry eye surgery trainer</h3><p>Practice the Morgan pocket technique: choose the suture, evert the third eyelid, bury the gland.</p><span class="fgo">Open project &rarr;</span></span>
       </button>
     </div>
-    <div class="fwide" id="pigFeature" role="link" tabindex="0"
-     data-href="https://emanwaly1.github.io/organ-interactive/#pig">
-  <div class="fw-body">
-    <span class="fw-new">Flagship &middot; Interactive 3D</span>
-    <h3>Interactive Pig Anatomy and Pathology, in real time</h3>
-    <p>A full 3D pig you can orbit and explore in the browser. Watch the animal walk and eat, then switch to pathological cases to see how disease affects the body.</p>
-    <div class="fw-tags"><span>Three.js</span><span>Unity WebGL</span><span>Blender</span><span>Pathological cases</span></div>
-    <div class="fw-links">
-      <a class="fw-go" href="https://emanwaly1.github.io/organ-interactive/#pig" target="_blank" rel="noopener">Launch the pig &rarr;</a>
-      <a class="alt" href="https://emanwaly1.github.io/organ-interactive/#unity" target="_blank" rel="noopener">Unity version</a>
-      <a class="alt" href="https://emanwaly1.github.io/organ-interactive/#trachea" target="_blank" rel="noopener">Dog trachea</a>
-    </div>
-  </div>
-  <div class="fw-media">
-    
-    <iframe data-src="https://emanwaly1.github.io/organ-interactive/pig.html" title="Live preview of the pig" tabindex="-1" aria-hidden="true"></iframe>
-    <span class="fw-hint">Click to explore</span>
-  </div>
-</div>
   </div>
 </section>
 
@@ -419,6 +415,13 @@ html.reel-open .cell{animation-play-state:paused}
           <h3>Canine lungs</h3>
           <p>A hand-drawn illustration of the canine lungs, as a plain image and as an interactive version: hover or tap any lobe to see its name, or take the quiz.</p>
           <div class="tools">Veterinary (dog) · Hand drawing · HTML · JavaScript</div>
+        </article>
+
+        <article class="panel" data-title="Dog trachea">
+          <div class="media tall"><iframe data-src="threejs-viewer/trachea.html" title="Canine tracheal collapse in 3D" allowfullscreen></iframe></div>
+          <h3>Tracheal collapse in dogs</h3>
+          <p>Four 3D tracheas, from Grade I to Grade IV. Compare them side by side, cut each one open, and look down the lumen to see how the airway narrows as the cartilage rings flatten.</p>
+          <div class="tools">Veterinary (dog) · 3D model · Three.js</div>
         </article>
 
         <article class="panel" data-title="Entropion">
@@ -567,7 +570,7 @@ html.reel-open .cell{animation-play-state:paused}
     ['3D human anatomy',['Brain','Heart','Eye cross-section','Humerus']],
     ['Blood and disease mechanism',['Blood flow','Mechanism']],
     ['Human disease and physiology',['Heart: septal defect','Heart: ischemia']],
-    ['Veterinary anatomy and surgery',['Cherry eye','Canine lungs','Entropion','Operation training']],
+    ['Veterinary anatomy and surgery',['Cherry eye','Canine lungs','Dog trachea','Entropion','Operation training']],
     ['Interactive learning',['Blood cell game']],
     ['References',['Sources']]
   ];
@@ -787,33 +790,6 @@ html.reel-open .cell{animation-play-state:paused}
   }
   function afterLoad(){ if('requestIdleCallback' in window) requestIdleCallback(lazyVideos,{timeout:3000}); else setTimeout(lazyVideos,1500); }
   if(document.readyState==='complete') afterLoad(); else window.addEventListener('load',afterLoad);
-})();
-</script>
-<script>
-(function(){
-  var card=document.getElementById('pigFeature'); if(!card) return;
-
-  // الضغط على أي مكان في الكارت يفتح المشروع (إلا الأزرار الصغيرة فبتفتح لوحدها)
-  function go(e){
-    if(e.target.closest('a')) return;
-    window.open(card.dataset.href,'_blank','noopener');
-  }
-  card.addEventListener('click',go);
-  card.addEventListener('keydown',function(e){ if(e.key==='Enter') go(e); });
-
-  // تحميل المعاينة الحية بس لما الكارت يبان، وبس على الشاشات الكبيرة ومن غير توفير بيانات
-  var f=card.querySelector('iframe');
-  var conn=navigator.connection||{};
-  var ok=window.matchMedia('(min-width:761px)').matches && !conn.saveData;
-  if(ok && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(en,ob){
-      if(en[0].isIntersecting){
-        f.src=f.dataset.src;
-        f.addEventListener('load',function(){ f.classList.add('ready'); });
-        ob.disconnect();
-      }
-    },{rootMargin:'200px'}).observe(card);
-  }
 })();
 </script>
 </body>
